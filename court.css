@@ -1,0 +1,173 @@
+.about-page {
+    isolation: isolate;
+    position: relative;
+    transition: background-color .42s ease, color .3s ease;
+}
+.about-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, #130c0cef 0%, #130c0cdb 48%, #22110f88 100%), url('Assets/basketball-night.webp') center 56% / cover;
+    opacity: 0;
+    transition: opacity .55s cubic-bezier(.16,1,.3,1);
+}
+.about-page.court-on, .game-page {
+    --background: #171110;
+    --surface: #251a18;
+    --foreground: #fff1e3;
+    --muted: #e1c8b7;
+    --primary: #ffc18e;
+    --secondary: #a5e7ff;
+    --line: #65453a;
+}
+.about-page.court-on::before { opacity: 1; }
+.about-heading { display: grid; overflow: hidden; }
+.about-heading > span { grid-area: 1 / 1; align-self: center; transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .25s; }
+.about-headline-court { opacity: 0; transform: translateY(80%) skew(-7deg); font-size: .88em; font-style: italic; }
+.court-on .about-headline-normal { opacity: 0; transform: translateY(-90%); }
+.court-on .about-headline-court { opacity: 1; transform: translateY(0) skew(-7deg); }
+.about-page.court-on .site-header { background: #1b110fee; }
+.about-page.court-on .primary, .about-page.court-on .resume-button,
+.game-page .primary, .game-page .resume-button { color: #32170c; }
+.about-page.court-on .primary:hover, .about-page.court-on .resume-button:hover,
+.game-page .primary:hover, .game-page .resume-button:hover { background: #ffe0b9; }
+.about-page.court-on .text-link, .game-page .text-link { text-decoration-color: #bb8867; }
+.about-page.court-on .text-link:hover, .game-page .text-link:hover { color: #fff2e7; text-decoration-color: #fff2e7; }
+.about-page.court-on ::selection, .game-page ::selection { background: var(--primary); color: #32170c; }
+.court-invite { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin: 22px 0 10px; }
+.court-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 16px;
+    color: var(--foreground);
+    background: var(--surface);
+    border: 1px solid var(--secondary);
+    border-radius: 3px;
+    font: 600 1rem/1.2 var(--display);
+    cursor: pointer;
+    transition: color .2s, background-color .2s, border-color .2s;
+}
+.court-toggle:hover, .court-toggle[aria-pressed="true"] { background: #ffc18e; border-color: #ffc18e; color: #32170c; }
+.court-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
+.court-invite #court-hint { color: var(--muted); font-size: .82rem; max-width: 17ch; }
+.touch-hint { display: none; }
+@media (hover: none) {
+    .mouse-hint { display: none; }
+    .touch-hint { display: inline; }
+}
+.court-invite .text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+.ball-mark { position: relative; width: 26px; aspect-ratio: 1; flex: 0 0 26px; overflow: hidden; border: 1px solid #e8a163; border-radius: 50%; background: #e8a163; }
+.ball-mark::before { content: ''; position: absolute; inset: 0 5px; border: 1.5px solid #452212; border-radius: 50%; transform: rotate(35deg); }
+.ball-mark::after { content: ''; position: absolute; inset: 0; border-top: 1.5px solid #452212; top: 50%; transform: rotate(35deg); }
+.about-photo { position: relative; overflow: hidden; aspect-ratio: 1 / 1.1; }
+.about-photo > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.about-photo .action-portrait {
+    position: absolute;
+    inset: 0;
+    object-position: 29% center;
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+    transform: scale(1.08);
+    transition: clip-path .62s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1);
+}
+.court-on .action-portrait { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
+.photo-streak {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(127deg, transparent 37%, #ffc18e99 37.2%, transparent 37.6%),
+        linear-gradient(127deg, transparent 47%, #fff3d983 47.2%, transparent 47.4%),
+        linear-gradient(127deg, transparent 60%, #130c0cbb 60.3%, transparent 60.7%),
+        linear-gradient(127deg, transparent 68%, #fff3d96b 68.2%, transparent 68.5%);
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: opacity .25s, transform .64s cubic-bezier(.16,1,.3,1);
+}
+.court-on .photo-streak { opacity: .8; transform: translateX(0); }
+.about-portrait .jersey-frame {
+    position: absolute;
+    width: 31%;
+    right: -12px;
+    bottom: 52px;
+    padding: 5px;
+    background: #211311;
+    border: 1px solid #ffc18e;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(14px, 10px) rotate(4deg);
+    transition: transform .55s cubic-bezier(.16,1,.3,1), opacity .35s, visibility .35s;
+    pointer-events: none;
+}
+.about-portrait .jersey-frame img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.court-on .jersey-frame { visibility: visible; opacity: 1; transform: translate(0, 0) rotate(-3deg); }
+.portrait-number { display: none; }
+.court-on .portrait-location { display: none; }
+.court-on .portrait-number { display: inline; color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.about-page .about-hero { position: relative; isolation: isolate; }
+.about-page .about-hero::after {
+    content: '44';
+    position: absolute;
+    z-index: -1;
+    bottom: 10%;
+    right: 31%;
+    font: 700 clamp(10rem, 24vw, 20rem)/.8 var(--display);
+    letter-spacing: -.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px #ffc18e55;
+    opacity: 0;
+    transform: translateX(24px) skew(-8deg);
+    transition: opacity .45s, transform .55s cubic-bezier(.16,1,.3,1);
+    pointer-events: none;
+}
+.court-on .about-hero::after { opacity: 1; transform: translateX(0) skew(-8deg); }
+
+.court-section { padding-block: 36px 56px; max-width: min(1000px, max(700px, calc(88vh + 42px))); }
+.court-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 18px; }
+.court-heading h1 { font-size: clamp(2.75rem, 4.8vw, 4.2rem); margin-bottom: 10px; }
+.court-heading p { margin: 0; }
+.court-heading #reset-court { flex-shrink: 0; cursor: pointer; background: transparent; }
+.court-heading #reset-court:hover { background: var(--surface); }
+.court-game { padding: 20px; background: var(--surface); border: 1px solid var(--line); }
+.court-score { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 0 0 18px; }
+.court-score div { display: flex; align-items: baseline; gap: 10px; }
+.court-score dt { font: 600 .83rem/1.25 var(--display); color: var(--muted); }
+.court-score dd { margin: 0; font: 700 1.8rem/1 var(--display); color: var(--primary); font-variant-numeric: tabular-nums; }
+#basketball-court { display: block; width: 100%; height: auto; max-height: 45vh; aspect-ratio: 900 / 460; object-fit: contain; background: #101820; }
+.shot-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-top: 22px; }
+.shot-setting { min-width: 0; }
+.shot-setting label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--foreground); font: 600 .92rem/1.4 var(--display); margin-bottom: 10px; }
+.shot-setting output { color: var(--primary); font-variant-numeric: tabular-nums; }
+.shot-setting input { display: block; width: 100%; min-height: 28px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.shot-setting input:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+#shoot-ball { cursor: pointer; min-width: 145px; touch-action: none; user-select: none; }
+#shoot-ball:focus-visible, #reset-court:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+#shoot-ball[aria-disabled="true"], .shot-setting input:disabled { cursor: default; opacity: .65; }
+#shot-status { margin: 20px 0 6px; color: var(--foreground); min-height: 1.5em; font-weight: 600; }
+.shoot-hint { margin-bottom: 0; font-size: .85rem; }
+.court-outro { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; }
+.court-outro p { flex-basis: 100%; margin-bottom: 0; }
+.court-outro .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 620px) {
+    .about-page::before { background-image: linear-gradient(#160d0de0,#160d0de0), url('Assets/basketball-night.webp'); }
+    .court-invite { gap: 12px; }
+    .about-page .about-hero::after { right: 8%; bottom: 4%; }
+    .about-portrait .jersey-frame { right: -8px; }
+    .court-section { padding-block: 40px 48px; max-width: none; }
+    .court-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+    .court-game { padding: 12px; }
+    .court-score { gap: 12px; justify-content: space-between; }
+    .court-score div { flex-direction: column; gap: 6px; }
+    .court-score dd { font-size: 1.5rem; }
+    .shot-controls { gap: 12px; }
+    #shoot-ball { grid-column: 1 / -1; min-height: 52px; }
+    .shot-setting label { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-page::before, .action-portrait, .photo-streak, .jersey-frame, .about-page .about-hero::after, .about-heading > span { transition: none !important; }
+    .photo-streak { display: none; }
+    .about-page .about-hero::after, .court-on .jersey-frame { transform: none; }
+}

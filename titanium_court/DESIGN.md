@@ -91,4 +91,10 @@ For time-sensitive engineering tasks or refreshes, use a specialized `display-sm
 ### Don’t:
 *   **Don't use `radius-full`:** Except for small status dots. High-end engineering is about precision angles; stick to `radius-sm` or `radius-none`.
 *   **Don't use pure white text:** Use `on-surface` (#E4E2E1) or the brand's muted blue (#CAD7E0) to reduce eye strain against the dark background.
-*   **Don't use Divider Lines:** If you feel the need to separate content, increase the `vertical-space` or change the background tone by one tier. 
+*   **Don't use Divider Lines:** If you feel the need to separate content, increase the `vertical-space` or change the background tone by one tier.
+
+## 7. Basketball experience
+
+The About page has an optional, user-triggered game-day state. Warm orange (`#ffc18e`) replaces cyan as the primary accent, alongside warm ink (`#171110`), deep brown (`#251a18`), cream text (`#fff1e3`) and muted warm text (`#e1c8b7`). The original professional portrait gives way to Ahmed's supplied action photograph, backed by his night-court and No. 44 jersey photographs. The transition uses a diagonal image reveal and restrained ink-like motion lines. Click or tap to keep the state active, and Escape to return to the professional view.
+
+The Play page inherits the warm court palette. Its original canvas illustration represents a side-view gym with a ball, hoop, backboard and court markings. A visible charge control, angle control, score and status give the visitor immediate feedback. A made shot earns a brief celebratory burst. Reduced motion removes decorative trails, bursts and page-transition movement.

@@ -11,8 +11,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="court.css">
+    <script src="court.js" defer></script>
 </head>
-<body>
+<body class="about-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap header-inner">
@@ -21,7 +23,8 @@
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="experience.html">Experience</a>
-        <a href="contact.html" aria-current="page">About & contact</a>
+        <a href="contact.html" aria-current="page">About &amp; contact</a>
+        <a href="court.html">Play</a>
             </nav>
             <a class="button resume-button" href="resume.pdf">Resume <span class="file-type">PDF</span></a>
         </div>
@@ -30,17 +33,30 @@
 
         <section class="wrap hero about-hero">
             <div class="hero-copy">
-                <h1>About <span class="accent">me.</span></h1>
+                <h1 class="about-heading"><span class="about-headline-normal">About <span class="accent">me.</span></span><span class="about-headline-court" aria-hidden="true">On the <span class="accent">court.</span></span></h1>
                 <p class="hero-role">Software engineer based in Karachi, Pakistan.</p>
                 <p class="lead">I&#8217;m a computer science student at Habib University (class of 2027) and a software developer at Bioniks. I&#8217;m interested in building meaningful software across ERP systems, web and mobile applications, and applied AI.</p>
                 <p>My work combines software engineering with problem solving, stakeholder collaboration and hands-on research.</p>
                 <p>Outside of work, I love playing basketball. It also inspires what I build, including <a class="text-link" href="projects.html#swish">Swish-Vision</a> and my <a class="text-link" href="projects.html#stats-tracker">Basketball Stats Tracker</a>.</p>
+                <div class="court-invite">
+                    <button type="button" class="court-toggle" id="court-toggle" aria-pressed="false" aria-describedby="court-hint"><span class="ball-mark" aria-hidden="true"></span> Basketball mode</button>
+                    <span id="court-hint"><span class="mouse-hint">Hover to preview. Select to keep it on.</span><span class="touch-hint">Tap to switch views.</span></span>
+                    <a class="text-link" href="court.html">Shoot around</a>
+                </div>
                 <div class="actions">
                     <a class="button primary" href="resume.pdf">View resume <span class="file-type">PDF</span></a>
                     <a class="button secondary" href="resume.pdf" download="Muhammad_Ahmed_Silat_Resume.pdf">Download resume</a>
                 </div>
             </div>
-            <figure class="portrait"><img src="Assets/potrait.jpg" width="400" height="400" alt="Muhammad Ahmed Silat"><figcaption><span>Muhammad Ahmed Silat</span><span>Karachi, PK</span></figcaption></figure>
+            <figure class="portrait about-portrait">
+                <div class="about-photo">
+                    <img src="Assets/potrait.jpg" width="400" height="400" alt="Muhammad Ahmed Silat">
+                    <img class="action-portrait" src="Assets/basketball-action.webp" width="1200" height="801" alt="" aria-hidden="true">
+                    <span class="photo-streak" aria-hidden="true"></span>
+                </div>
+                <div class="jersey-frame" aria-hidden="true"><img src="Assets/basketball-44.webp" width="854" height="1280" alt=""></div>
+                <figcaption><span>Muhammad Ahmed Silat</span><span class="portrait-location">Karachi, PK</span><span class="portrait-number">No. 44</span></figcaption>
+            </figure>
         </section>
         <section class="band">
             <div class="wrap section contact-grid">

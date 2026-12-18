@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Take a few shots on Muhammad Ahmed Silat's interactive basketball court.">
+    <meta name="theme-color" content="#131313">
+    <title>Shoot around | Muhammad Ahmed Silat</title>
+    <link rel="icon" href="Assets/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="court.css">
+    <script src="court.js" defer></script>
+</head>
+<body class="game-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="wordmark" href="index.html">Ahmed Silat<span>.</span></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="experience.html">Experience</a>
+                <a href="contact.html">About &amp; contact</a>
+                <a href="court.html" aria-current="page">Play</a>
+            </nav>
+            <a class="button resume-button" href="resume.pdf">Resume <span class="file-type">PDF</span></a>
+        </div>
+    </header>
+    <main id="main">
+        <section class="wrap court-section" aria-labelledby="court-title">
+            <div class="court-heading">
+                <div>
+                    <h1 id="court-title">Shoot <span class="accent">around.</span></h1>
+                    <p class="lead">Hold to charge your shot. Release to send the ball toward the hoop.</p>
+                </div>
+                <button type="button" id="reset-court" class="button secondary">Reset game</button>
+            </div>
+            <div class="court-game">
+                <dl class="court-score" aria-label="Game score">
+                    <div><dt>Made</dt><dd id="shots-made">0</dd></div>
+                    <div><dt>Attempts</dt><dd id="shot-attempts">0</dd></div>
+                    <div><dt>Streak</dt><dd id="shot-streak">0</dd></div>
+                </dl>
+                <canvas id="basketball-court" width="900" height="460" aria-label="Side-view basketball practice court with a ball on the left and a hoop on the right.">Use the angle, power and shoot controls to play.</canvas>
+                <div class="shot-controls">
+                    <div class="shot-setting">
+                        <label for="shot-angle">Angle <output id="angle-value" for="shot-angle" aria-live="off">52°</output></label>
+                        <input id="shot-angle" type="range" min="24" max="80" value="52" step="1">
+                    </div>
+                    <div class="shot-setting">
+                        <label for="shot-power">Power <output id="power-value" for="shot-power" aria-live="off">53%</output></label>
+                        <input id="shot-power" type="range" min="0" max="100" value="53" step="1">
+                    </div>
+                    <button type="button" id="shoot-ball" class="button primary" aria-describedby="shoot-hint">Hold to shoot</button>
+                </div>
+                <p id="shot-status" role="status" aria-live="polite">Ready to shoot.</p>
+                <p id="shoot-hint" class="shoot-hint">Hold, then release to launch. You can also set the angle and power manually and tap the button, or use Space when the button is focused.</p>
+                <noscript><p>Enable JavaScript to play the basketball game.</p></noscript>
+            </div>
+            <div class="court-outro">
+                <p>My interest in basketball also inspired Swish-Vision, a real computer vision project that analyzes shooting practice.</p>
+                <a class="text-link" href="projects.html#swish">Explore Swish-Vision</a>
+                <a class="text-link" href="contact.html">Back to About</a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div><a class="wordmark" href="index.html">Ahmed Silat<span>.</span></a><p>Software Engineer &middot; Karachi, Pakistan</p></div>
+            <nav aria-label="Footer navigation">
+                <a href="https://github.com/ahmedsilat44">GitHub</a>
+                <a href="mailto:ms08911@st.habib.edu.pk">Email</a>
+                <a href="resume.pdf">Resume (PDF)</a>
+            </nav>
+            <small>&copy; 2026 Muhammad Ahmed Silat</small>
+        </div>
+    </footer>
+</body>
+</html>

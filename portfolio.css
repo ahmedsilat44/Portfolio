@@ -182,7 +182,7 @@ h3 { font-size: 1.35rem; letter-spacing: -.02em; }
 
 @media (max-width: 850px) {
     .header-inner { flex-wrap: wrap; gap: 0 12px; padding-top: 18px; }
-    .site-nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; padding-top: 6px; }
+    .site-nav { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
     .site-nav a { padding-block: 14px; }
     .hero { min-height: 0; gap: 48px; padding-block: 60px 70px; }
     .feature, .split, .contact-grid, .project-feature { gap: 32px; }
