@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#2a2a2a",
+              "surface-variant": "#353535",
+              "primary-fixed": "#b6ebff",
+              "inverse-on-surface": "#303030",
+              "primary-fixed-dim": "#47d6ff",
+              "outline-variant": "#3c494e",
+              "on-secondary": "#5a1c00",
+              "on-background": "#e4e2e1",
+              "surface-bright": "#393939",
+              "surface-tint": "#47d6ff",
+              "on-primary-fixed": "#001f28",
+              "primary": "#a5e7ff",
+              "tertiary-fixed-dim": "#bbc8d1",
+              "surface-container-low": "#1b1c1c",
+              "secondary": "#ffb599",
+              "on-tertiary-container": "#445158",
+              "on-secondary-container": "#fffbff",
+              "background": "#131313",
+              "on-primary-fixed-variant": "#004e60",
+              "on-secondary-fixed": "#370e00",
+              "on-tertiary-fixed": "#111d24",
+              "surface": "#131313",
+              "on-surface": "#e4e2e1",
+              "on-primary-container": "#00566a",
+              "tertiary": "#d2dfe8",
+              "surface-container-highest": "#353535",
+              "surface-dim": "#131313",
+              "tertiary-container": "#b6c3cc",
+              "error-container": "#93000a",
+              "on-tertiary": "#263239",
+              "on-secondary-fixed-variant": "#7f2b00",
+              "on-primary": "#003543",
+              "secondary-fixed": "#ffdbce",
+              "outline": "#859399",
+              "surface-container": "#1f2020",
+              "inverse-surface": "#e4e2e1",
+              "inverse-primary": "#00677f",
+              "secondary-container": "#cb4a00",
+              "primary-container": "#00d2ff",
+              "on-tertiary-fixed-variant": "#3c4850",
+              "on-error-container": "#ffdad6",
+              "surface-container-lowest": "#0e0e0e",
+              "on-surface-variant": "#bbc9cf",
+              "secondary-fixed-dim": "#ffb599",
+              "tertiary-fixed": "#d7e4ed",
+              "on-error": "#690005",
+              "error": "#ffb4ab"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .pebbled-texture {
+        background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='13' cy='13' r='1'/%3E%3C/g%3E%3C/svg%3E");
+      }
+      .court-line-accent {
+        position: relative;
+      }
+      .court-line-accent::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 20%;
+        bottom: 20%;
+        width: 2px;
+        background-color: #47D6FF;
+      }
+      .court-line-accent-secondary::before {
+        background-color: #CB4A00;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary selection:text-on-secondary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-md border-b border-[#3C424C]/20 shadow-[0_24px_48px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#47D6FF] font-headline uppercase">
+                Ahmed Silat
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#CAD7E0] hover:text-[#47D6FF] transition-colors" href="#">Work</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#CAD7E0] hover:text-[#47D6FF] transition-colors" href="#">Projects</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#47D6FF] border-b-2 border-[#47D6FF] pb-1" href="#">Experience</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-[0.1em] text-sm text-[#CAD7E0] hover:text-[#47D6FF] transition-colors" href="#">Contact</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-medium px-6 py-2 rounded-sm text-sm uppercase tracking-wider hover:brightness-110 transition-all active:scale-95 duration-200">
+                Resume
+            </button>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-8 max-w-7xl mx-auto">
+<!-- Section Header -->
+<header class="mb-20 grid grid-cols-12 gap-6 items-end">
+<div class="col-span-12 md:col-span-7">
+<span class="font-label text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Professional Journey</span>
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6">EXPERIENCE &amp; ACADEMICS</h1>
+<p class="text-on-surface-variant text-lg max-w-xl leading-relaxed">
+                    Engineering precision through full-stack development and academic research. A record of building robust architectures and researching emerging tech.
+                </p>
+</div>
+<div class="hidden md:block col-span-5 text-right">
+<div class="inline-block p-4 border-l border-t border-outline-variant/20 rounded-tl-xl">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+</div>
+</header>
+<!-- Experience Timeline Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+<!-- Work Experience Section -->
+<section class="col-span-12 md:col-span-8 space-y-8">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline text-2xl font-bold uppercase tracking-widest text-primary">Experience</h2>
+<div class="h-px flex-grow bg-outline-variant/20"></div>
+</div>
+<!-- Bioniks -->
+<article class="court-line-accent bg-surface-container-low p-8 transition-transform hover:translate-x-2 duration-300">
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+<div>
+<span class="font-label text-secondary text-xs uppercase tracking-widest font-bold mb-2 block">Latest Position</span>
+<h3 class="font-headline text-2xl font-bold text-on-background">Software Developer</h3>
+<p class="font-label text-primary font-medium uppercase tracking-tight">Bioniks</p>
+</div>
+<div class="bg-surface-container-highest px-4 py-1 rounded-sm border border-outline-variant/20">
+<span class="font-label text-xs font-bold text-on-surface-variant uppercase">Jan 2026</span>
+</div>
+</div>
+<div class="mt-6 space-y-3 text-on-surface-variant max-w-2xl leading-relaxed">
+<p>Leading the development of a full Enterprise Resource Planning (ERP) system for Bioniks — a social enterprise building affordable, custom prosthetic arms. Reporting directly to the CTO, digitizing the entire customer journey from inquiries and funding assessments to production and after-sales support.</p>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">ERP Systems</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Full-Stack</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Healthcare Tech</span>
+</div>
+</article>
+<!-- Habib University Research -->
+<article class="court-line-accent bg-surface-container-low p-8 transition-transform hover:translate-x-2 duration-300">
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+<div>
+<h3 class="font-headline text-2xl font-bold text-on-background">Research Assistant</h3>
+<p class="font-label text-primary font-medium uppercase tracking-tight">Habib University</p>
+</div>
+<div class="bg-surface-container-highest px-4 py-1 rounded-sm border border-outline-variant/20">
+<span class="font-label text-xs font-bold text-on-surface-variant uppercase">May 2025 - Aug 2025</span>
+</div>
+</div>
+<div class="mt-6 space-y-3 text-on-surface-variant max-w-2xl leading-relaxed">
+<p>Built an optimized compressed trie-based dictionary app in Kotlin for Android. Integrated with the Gemini Generative AI API to power intelligent story generation in a Story Builder game — designed to support vocabulary development for primary-level children through interactive word-learning.</p>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Kotlin</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Android</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Gemini AI</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">EdTech</span>
+</div>
+<!-- Smartronix -->
+<article class="court-line-accent bg-surface-container-low p-8 transition-transform hover:translate-x-2 duration-300">
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+<div>
+<h3 class="font-headline text-2xl font-bold text-on-background">Software Developer</h3>
+<p class="font-label text-primary font-medium uppercase tracking-tight">Smartronix</p>
+</div>
+<div class="bg-surface-container-highest px-4 py-1 rounded-sm border border-outline-variant/20">
+<span class="font-label text-xs font-bold text-on-surface-variant uppercase">Oct 2022 - Aug 2023</span>
+</div>
+</div>
+<div class="mt-6 space-y-3 text-on-surface-variant max-w-2xl leading-relaxed">
+<p>Developed RESTful APIs using JavaScript and C#, documented and tested endpoints with Postman. Built a custom drag-and-drop interface using JS libraries, improving UX for internal dashboards. Delivered two production-grade Android apps using Xamarin Forms (including the Sindh Police Investigation App), connected with ASP.Net backend and web admin portal.</p>
+</div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">JavaScript</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">C#</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">Xamarin Forms</span>
+<span class="text-[10px] font-label font-bold uppercase tracking-widest bg-surface-container px-2 py-1 border border-outline-variant/30 text-on-surface-variant">ASP.Net</span>
+</div>
+</section>
+<!-- Sidebar: Education & "Shot-Clock" -->
+<aside class="col-span-12 md:col-span-4 space-y-12">
+<!-- Education Section -->
+<div class="space-y-6">
+<div class="flex items-center gap-4 mb-4">
+<h2 class="font-headline text-xl font-bold uppercase tracking-widest text-secondary">Education</h2>
+<div class="h-px flex-grow bg-outline-variant/20"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-sm border-l-2 border-secondary/40">
+<h3 class="font-headline text-lg font-bold text-on-background leading-tight">Computer Science</h3>
+<p class="font-label text-secondary font-medium uppercase text-xs mt-1 mb-4">Habib University</p>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="font-label text-xs tracking-widest uppercase">2023 - 2027 (Expected)</span>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant leading-relaxed">Focusing on Computational Intelligence, System Architecture, and Software Engineering principles. Passionate about Android development, Generative AI, and building impactful software.</p>
+</div>
+</div>
+<!-- Kinetic Card (Shot-Clock Timer) -->
+<div class="pebbled-texture bg-secondary-container p-6 rounded-sm border border-secondary/20 shadow-xl overflow-hidden relative">
+<div class="relative z-10">
+<span class="font-label text-on-secondary-container text-[10px] font-black uppercase tracking-[0.2em]">Next Milestone Countdown</span>
+<div class="font-headline text-6xl font-bold text-white tracking-tighter my-2 flex items-baseline">
+                            457<span class="text-xl ml-1 text-on-secondary">DAYS</span>
+</div>
+<p class="text-on-secondary-container font-label text-xs uppercase tracking-widest leading-tight opacity-80">Remaining until Graduation (June 2027)</p>
+</div>
+<!-- Decorative Element -->
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-black/10 select-none pointer-events-none" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<!-- Technical Skills Bento -->
+<div class="bg-surface-container p-6 rounded-sm space-y-4">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-primary">Core Expertise</h3>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">Kotlin</span>
+</div>
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">Python</span>
+</div>
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">JavaScript</span>
+</div>
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">C#</span>
+</div>
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">Django</span>
+</div>
+<div class="bg-surface-container-high p-3 text-center border border-outline-variant/10">
+<span class="font-label text-[10px] uppercase font-bold text-on-surface">Android</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-[#3C424C]/20 bg-[#131313]">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-6">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-[#CB4A00] font-black font-headline text-lg uppercase tracking-tighter">Ahmed Silat</span>
+<p class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#3C424C]">© 2026 Ahmed Silat. Engineered for Performance.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#3C424C] hover:text-[#FFB599] transition-colors duration-300 hover:translate-y-[-2px] transition-transform" href="https://github.com/ahmedsilat44" target="_blank">GitHub</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#3C424C] hover:text-[#FFB599] transition-colors duration-300 hover:translate-y-[-2px] transition-transform" href="#">LinkedIn</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#3C424C] hover:text-[#FFB599] transition-colors duration-300 hover:translate-y-[-2px] transition-transform" href="#">Twitter</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#3C424C] hover:text-[#FFB599] transition-colors duration-300 hover:translate-y-[-2px] transition-transform" href="#">Email</a>
+</div>
+</div>
+</footer>
+<!-- Abstract Decorative Elements -->
+<div class="fixed bottom-0 right-0 w-64 h-64 pointer-events-none opacity-10">
+<svg class="w-full h-full fill-primary" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M 0,100 L 200,100 M 100,0 L 100,200" stroke="#47D6FF" stroke-width="0.5"></path>
+<circle cx="100" cy="100" fill="none" r="80" stroke="#47D6FF" stroke-dasharray="4 4" stroke-width="0.5"></circle>
+<rect fill="none" height="160" stroke="#47D6FF" stroke-width="0.5" width="160" x="20" y="20"></rect>
+</svg>
+</div>
+</body></html>
