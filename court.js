@@ -1,23 +1,81 @@
 const courtToggle = document.querySelector('#court-toggle');
 
 if (courtToggle) {
+    const root = document.documentElement;
+    const passEffect = document.querySelector('#court-pass-fx');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const passDuration = 620;
     let pinned = false;
+    let hovered = false;
     let preview = false;
+    let displayed = false;
+    let passing = false;
+    let currentTransition = null;
 
-    function showCourtMode() {
-        const active = pinned || preview;
+    function applyCourtMode(active) {
+        displayed = active;
         document.body.classList.toggle('court-on', active);
-        courtToggle.setAttribute('aria-pressed', String(pinned));
         document.querySelector('.about-headline-normal').setAttribute('aria-hidden', String(active));
         document.querySelector('.about-headline-court').setAttribute('aria-hidden', String(!active));
     }
 
-    courtToggle.addEventListener('pointerenter', event => {
+    async function playPass(active) {
+        passing = true;
+        root.classList.add('court-pass-active');
+        root.dataset.courtDirection = active ? 'enter' : 'exit';
+        try {
+            if (typeof document.startViewTransition === 'function') {
+                currentTransition = document.startViewTransition(() => {
+                    applyCourtMode(active);
+                    passEffect.classList.add('is-snapshot');
+                });
+                currentTransition.ready.catch(() => {});
+                await currentTransition.finished;
+            } else {
+                passEffect.classList.add('is-fallback');
+                await new Promise(resolve => setTimeout(resolve, passDuration / 2));
+                applyCourtMode(active);
+                await new Promise(resolve => setTimeout(resolve, passDuration / 2));
+            }
+        } catch {
+            applyCourtMode(active);
+        } finally {
+            passEffect.classList.remove('is-snapshot', 'is-fallback');
+            root.classList.remove('court-pass-active');
+            delete root.dataset.courtDirection;
+            currentTransition = null;
+            passing = false;
+            showCourtMode();
+        }
+    }
+
+    function showCourtMode() {
+        courtToggle.setAttribute('aria-pressed', String(pinned));
+        const active = pinned || preview;
+        if (active === displayed || passing) return;
+        if (reducedMotion.matches || document.hidden) applyCourtMode(active);
+        else playPass(active);
+    }
+
+    function isOverToggle(event) {
+        const rect = courtToggle.getBoundingClientRect();
+        return event.clientX >= rect.left && event.clientX <= rect.right &&
+            event.clientY >= rect.top && event.clientY <= rect.bottom;
+    }
+
+    document.addEventListener('pointermove', event => {
         if (event.pointerType !== 'mouse') return;
-        preview = true;
+        const inside = isOverToggle(event);
+        if (inside === hovered) return;
+        hovered = inside;
+        preview = inside;
         showCourtMode();
     });
-    courtToggle.addEventListener('pointerleave', () => {
+    document.documentElement.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse' || event.relatedTarget) return;
+        if (event.clientX >= 0 && event.clientX < innerWidth &&
+            event.clientY >= 0 && event.clientY < innerHeight) return;
+        hovered = false;
         preview = false;
         showCourtMode();
     });
@@ -26,11 +84,18 @@ if (courtToggle) {
         preview = false;
         showCourtMode();
     });
+    document.addEventListener('click', event => {
+        // Native transition snapshots can retarget an in-flight click to the root.
+        if (passing && event.target === root && isOverToggle(event)) courtToggle.click();
+    });
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         pinned = false;
         preview = false;
         showCourtMode();
+    });
+    reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) currentTransition?.skipTransition();
     });
 }
 

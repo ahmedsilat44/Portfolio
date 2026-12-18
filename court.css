@@ -48,7 +48,7 @@
     border: 1px solid var(--secondary);
     border-radius: 3px;
     font: 600 1rem/1.2 var(--display);
-    cursor: pointer;
+    cursor: var(--pointer-cursor);
     transition: color .2s, background-color .2s, border-color .2s;
 }
 .court-toggle:hover, .court-toggle[aria-pressed="true"] { background: #ffc18e; border-color: #ffc18e; color: #32170c; }
@@ -125,11 +125,166 @@
 }
 .court-on .about-hero::after { opacity: 1; transform: translateX(0) skew(-8deg); }
 
+/* The pass and the diagonal edge travel together across the page. */
+:root.court-pass-active {
+    --pass-duration: 620ms;
+    --pass-easing: cubic-bezier(.3, .04, .75, .96);
+    --projectile-width: clamp(210px, 42vw, 520px);
+    --projectile-height: clamp(78px, 11vw, 122px);
+}
+.court-pass-active .about-page,
+.court-pass-active .about-page::before,
+.court-pass-active .about-heading > span,
+.court-pass-active .action-portrait,
+.court-pass-active .photo-streak,
+.court-pass-active .jersey-frame,
+.court-pass-active .about-hero::after { transition: none !important; }
+.court-pass-fx { display: none; position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; }
+.court-pass-fx.is-snapshot, .court-pass-fx.is-fallback { display: block; }
+.pass-cut {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(25vw + 18px);
+    height: 100vh;
+    background: linear-gradient(115deg, #47d6ff, #e1f7ff 50%, #47d6ff);
+    clip-path: polygon(calc(100% - 18px) 0, 100% 0, 18px 100%, 0 100%);
+}
+.pass-projectile {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--projectile-width);
+    height: var(--projectile-height);
+    isolation: isolate;
+}
+.pass-projectile::before {
+    content: '';
+    position: absolute;
+    inset: 15% 7% 15% 0;
+    background: linear-gradient(90deg, #47d6ff00, #058ac677 25%, #47d6ffcc 62%, #f2fcff 91%, #fff0cd);
+    clip-path: polygon(0 48%, 46% 29%, 36% 14%, 100% 0, 100% 100%, 43% 88%, 53% 68%, 16% 69%);
+}
+.pass-projectile::after {
+    content: '';
+    position: absolute;
+    inset: 0 13% 0 0;
+    background:
+        linear-gradient(90deg, transparent 5%, #47d6ff 65%, #f4fdff) 10% 23% / 70% 3px no-repeat,
+        linear-gradient(90deg, transparent, #cdf6ff) 0 70% / 90% 3px no-repeat,
+        linear-gradient(90deg, transparent 15%, #47d6ff) 35% 88% / 50% 2px no-repeat,
+        linear-gradient(90deg, transparent 10%, #f4fdff) 0 42% / 90% 3px no-repeat;
+}
+.pass-ball {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    right: 4px;
+    top: 50%;
+    height: 73%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    transform: translateY(-50%) rotate(24deg);
+    border-radius: 50%;
+    border: 2px solid #fff0cf;
+    background: radial-gradient(circle at 29% 26%, #ffdfaa, #ffad60 36%, #eb702a 67%, #944019 100%);
+    box-shadow: -8px 0 14px #cbf4ff, -18px 0 32px #47d6ff;
+}
+.pass-ball::before {
+    content: '';
+    position: absolute;
+    inset: -3px 25%;
+    border: 3px solid #55270f;
+    border-radius: 50%;
+}
+.pass-ball::after {
+    content: '';
+    position: absolute;
+    inset: 43% -5px auto;
+    height: 42%;
+    border: 3px solid #55270f;
+    border-radius: 50%;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+}
+.pass-wave {
+    position: absolute;
+    z-index: 2;
+    right: 12%;
+    top: 50%;
+    height: 95%;
+    aspect-ratio: 1;
+    border: 2px solid #a5e7ff;
+    border-radius: 50%;
+    opacity: .75;
+    transform: translateY(-50%) rotate(14deg) scaleX(.48);
+}
+.court-pass-fx.is-snapshot .pass-cut { view-transition-name: court-cut; }
+.court-pass-fx.is-snapshot .pass-projectile { view-transition-name: court-projectile; }
+
+:root.court-pass-active::view-transition { pointer-events: none; }
+:root.court-pass-active::view-transition-group(root) { animation: none; z-index: 0; }
+:root.court-pass-active::view-transition-image-pair(root) { isolation: isolate; }
+:root.court-pass-active::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }
+:root.court-pass-active::view-transition-new(root) { animation: page-split-forward var(--pass-duration) var(--pass-easing) both; mix-blend-mode: normal; }
+:root.court-pass-active[data-court-direction="exit"]::view-transition-new(root) { animation-name: page-split-reverse; }
+::view-transition-group(court-cut) { z-index: 1; animation: cut-forward var(--pass-duration) var(--pass-easing) both; }
+::view-transition-group(court-projectile) { z-index: 2; animation: projectile-forward var(--pass-duration) var(--pass-easing) both; }
+::view-transition-new(court-cut), ::view-transition-new(court-projectile) { animation: none; mix-blend-mode: normal; }
+:root[data-court-direction="exit"]::view-transition-group(court-cut) { animation-name: cut-reverse; }
+:root[data-court-direction="exit"]::view-transition-group(court-projectile) { animation-name: projectile-reverse; }
+@keyframes page-split-forward {
+    0%, 10% { clip-path: polygon(0 0, -15% 0, -40% 100%, 0 100%); }
+    88%, 100% { clip-path: polygon(0 0, 140% 0, 115% 100%, 0 100%); }
+}
+@keyframes page-split-reverse {
+    0%, 10% { clip-path: polygon(150% 0, 100% 0, 100% 100%, 125% 100%); }
+    88%, 100% { clip-path: polygon(-5% 0, 100% 0, 100% 100%, -30% 100%); }
+}
+@keyframes cut-forward {
+    0%, 10% { transform: translateX(-40vw); opacity: 0; }
+    14% { opacity: 1; }
+    86% { opacity: 1; }
+    88%, 100% { transform: translateX(115vw); opacity: 0; }
+}
+@keyframes cut-reverse {
+    0%, 10% { transform: translateX(125vw); opacity: 0; }
+    14% { opacity: 1; }
+    86% { opacity: 1; }
+    88%, 100% { transform: translateX(-30vw); opacity: 0; }
+}
+@keyframes projectile-forward {
+    0%, 10% { transform: translate3d(calc(-20vw - var(--projectile-width)), calc(55vh - var(--projectile-height) / 2), 0) rotate(-8deg); }
+    88%, 100% { transform: translate3d(calc(135vw - var(--projectile-width)), calc(34vh - var(--projectile-height) / 2), 0) rotate(-8deg); opacity: 0; }
+    14%, 81% { opacity: 1; }
+}
+@keyframes projectile-reverse {
+    0%, 10% { transform: translate3d(139vw, calc(34vh - var(--projectile-height) / 2), 0) scaleX(-1) rotate(-8deg); }
+    14%, 81% { opacity: 1; }
+    88%, 100% { transform: translate3d(-16vw, calc(55vh - var(--projectile-height) / 2), 0) scaleX(-1) rotate(-8deg); opacity: 0; }
+}
+.court-pass-fx.is-fallback::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #15242e;
+    animation: pass-curtain var(--pass-duration) var(--pass-easing) both;
+}
+.court-pass-fx.is-fallback .pass-cut { animation: cut-forward var(--pass-duration) var(--pass-easing) both; }
+.court-pass-fx.is-fallback .pass-projectile { animation: projectile-forward var(--pass-duration) var(--pass-easing) both; }
+:root[data-court-direction="exit"] .court-pass-fx.is-fallback .pass-cut { animation-name: cut-reverse; }
+:root[data-court-direction="exit"] .court-pass-fx.is-fallback .pass-projectile { animation-name: projectile-reverse; }
+:root[data-court-direction="exit"] .court-pass-fx.is-fallback::before { animation-direction: reverse; }
+@keyframes pass-curtain {
+    0%, 10% { clip-path: polygon(0 0, -25% 0, -50% 100%, 0 100%); }
+    48%, 52% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    88%, 100% { clip-path: polygon(140% 0, 100% 0, 100% 100%, 115% 100%); }
+}
+
 .court-section { padding-block: 36px 56px; max-width: min(1000px, max(700px, calc(88vh + 42px))); }
 .court-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 18px; }
 .court-heading h1 { font-size: clamp(2.75rem, 4.8vw, 4.2rem); margin-bottom: 10px; }
 .court-heading p { margin: 0; }
-.court-heading #reset-court { flex-shrink: 0; cursor: pointer; background: transparent; }
+.court-heading #reset-court { flex-shrink: 0; cursor: var(--pointer-cursor); background: transparent; }
 .court-heading #reset-court:hover { background: var(--surface); }
 .court-game { padding: 20px; background: var(--surface); border: 1px solid var(--line); }
 .court-score { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 0 0 18px; }
@@ -141,9 +296,9 @@
 .shot-setting { min-width: 0; }
 .shot-setting label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--foreground); font: 600 .92rem/1.4 var(--display); margin-bottom: 10px; }
 .shot-setting output { color: var(--primary); font-variant-numeric: tabular-nums; }
-.shot-setting input { display: block; width: 100%; min-height: 28px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.shot-setting input { display: block; width: 100%; min-height: 28px; margin: 0; accent-color: var(--primary); cursor: var(--pointer-cursor); }
 .shot-setting input:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-#shoot-ball { cursor: pointer; min-width: 145px; touch-action: none; user-select: none; }
+#shoot-ball { cursor: var(--pointer-cursor); min-width: 145px; touch-action: none; user-select: none; }
 #shoot-ball:focus-visible, #reset-court:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 #shoot-ball[aria-disabled="true"], .shot-setting input:disabled { cursor: default; opacity: .65; }
 #shot-status { margin: 20px 0 6px; color: var(--foreground); min-height: 1.5em; font-weight: 600; }

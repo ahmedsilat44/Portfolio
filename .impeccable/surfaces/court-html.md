@@ -13,7 +13,7 @@ The About page serves visitors reviewing Ahmed's professional portfolio and reve
 
 THESIS: The court is a playable extension of Ahmed's authentic basketball interests, with a simple side-view shooting interaction and no interruption to professional browsing.
 
-OWN-WORLD: Preserve the portfolio's dark engineering identity. The optional game-day state uses warm orange, ink-like diagonal motion, the supplied court photographs, and No. 44. The game uses an original gym court illustration drawn in canvas.
+OWN-WORLD: Preserve the portfolio's dark engineering identity. The optional game-day state uses warm orange, ink-like diagonal motion, the supplied court photographs, and No. 44. An original animated basketball with an electric cyan trail drives a fast diagonal split of the complete About page. The game uses an original gym court illustration drawn in canvas.
 
 STORY: Visitors learn that Ahmed plays basketball, can preview the alternate portrait, and may choose to visit the court and take a shot.
 

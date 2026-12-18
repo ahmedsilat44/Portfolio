@@ -14,6 +14,24 @@
         "value": "space grotesk",
         "createdAt": "2026-12-18T17:13:05.502Z",
         "reason": "Agent: existing titanium_court/DESIGN.md explicitly specifies Space Grotesk as its architectural display typeface; this update preserves the portfolio typography."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-18T18:18:47.856Z",
+        "reason": "Agent: the light behind the basketball is the literal energy of the requested anime-inspired pass, visible for only 620 ms."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "court.html"
+        ],
+        "createdAt": "2026-12-18T18:18:47.943Z",
+        "reason": "Agent: court.css is shared with About, and the reported glow is the same pass illustration whose markup exists only on contact.html."
       }
     ]
   }
