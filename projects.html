@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Selected engineering projects by Muhammad Ahmed Silat, including clinical transcription, Swish-Vision and Quanim.">
+    <meta name="description" content="Explore Muhammad Ahmed Silat's software projects through real demos, screenshots and project walkthroughs.">
     <meta name="theme-color" content="#131313">
     <title>Projects | Muhammad Ahmed Silat</title>
     <link rel="icon" href="Assets/icon.svg" type="image/svg+xml">
@@ -29,11 +29,148 @@
     <main id="main">
 
         <section class="wrap page-intro">
-            <h1>Selected <span class="accent">projects.</span></h1>
-            <p class="lead">Applied AI, computer vision, academic research and practical software systems.</p>
+            <h1>Projects <span class="accent">in action.</span></h1>
+            <p class="lead">Explore real output videos, app screenshots and live projects built across computer vision, full-stack development and academic research.</p>
+            <nav class="project-index" aria-label="Jump to project">
+                <a href="#swish">Swish-Vision</a>
+                <a href="#spotter">Spotter</a>
+                <a href="#lexiquest">LexiQuest</a>
+                <a href="#quanim">Quanim</a>
+                <a href="#live-tools">Live tools</a>
+                <a href="#clinical">Clinical research</a>
+                <a href="#more-projects">More projects</a>
+            </nav>
         </section>
         <section class="wrap section top-less" aria-label="Selected projects">
-            <article class="project-feature panel" id="clinical">
+            <article class="case-study flagship" id="swish">
+                <header class="case-heading">
+                    <h2>Swish-Vision</h2>
+                    <p class="category">Computer vision &middot; Basketball analytics &middot; Team project</p>
+                </header>
+                <div class="case-layout">
+                    <figure class="project-media">
+                        <video controls playsinline preload="none" poster="Assets/projects/swish-poster.webp" width="960" height="540" aria-label="Swish-Vision annotated basketball practice video showing shot count and pose tracking">
+                            <source src="Assets/projects/swish-analysis.mp4" type="video/mp4">
+                            <a href="Assets/projects/swish-analysis.mp4">Download the annotated video</a>
+                        </video>
+                        <figcaption>Actual processed practice clip. The ball, shooting pose, shot outcomes and feedback are annotated as the video plays.</figcaption>
+                    </figure>
+                    <div class="case-copy">
+                        <h3>Turning practice into feedback</h3>
+                        <p>Fine-tuned detection models and co-developed shot analysis logic, pose tracking and the web app for asynchronous video processing.</p>
+                        <ol class="workflow">
+                            <li>Upload a practice video.</li>
+                            <li>Track the ball, rim and player pose with YOLOv8 and OpenCV.</li>
+                            <li>Generate shot outcomes and shooting-form feedback.</li>
+                        </ol>
+                        <p class="sample-stat"><strong>4 / 5</strong> shots made in the recorded sample session.</p>
+                        <p class="tech">Python &middot; YOLOv8 &middot; OpenCV &middot; PyTorch &middot; FastAPI &middot; Celery &middot; Redis</p>
+                        <a class="text-link" href="https://github.com/ahmedsilat44/Swish-Vision">View on GitHub</a>
+                    </div>
+                </div>
+                <details class="case-details">
+                    <summary>Explore the shot analytics and form analysis screens</summary>
+                    <div class="evidence-gallery">
+                        <figure>
+                            <a href="Assets/projects/swish-results.webp"><img src="Assets/projects/swish-results.webp" width="859" height="1380" loading="lazy" alt="Swish-Vision shot analytics displaying the 80 percent result, five shot outcomes, joint angles and annotated video"></a>
+                            <figcaption>Shot analysis &middot; actual recorded session</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="Assets/projects/swish-form.webp"><img src="Assets/projects/swish-form.webp" width="601" height="1186" loading="lazy" alt="Swish-Vision form analysis with consistency score, average joint angles and per-shot feedback"></a>
+                            <figcaption>Form analysis &middot; project interface</figcaption>
+                        </figure>
+                    </div>
+                </details>
+            </article>
+            <article class="case-study" id="spotter">
+                <div class="case-layout">
+                    <div class="case-copy">
+                        <h2>Spotter</h2>
+                        <p class="category">Full-stack web application &middot; Workout tracking</p>
+                        <p>A mobile-first, installable workout tracker for individuals and private training groups. Plan weekly routines, log sets, track personal records and share selected progress.</p>
+                        <ol class="workflow">
+                            <li>Build a routine and schedule training days.</li>
+                            <li>Log sets during a session and track personal records.</li>
+                            <li>Review volume trends and share routines with friends.</li>
+                        </ol>
+                        <p class="tech">React &middot; Vite &middot; Supabase Auth &middot; PostgreSQL &middot; Row-level security &middot; PWA</p>
+                        <div class="project-actions">
+                            <a class="button primary" href="https://ahmedsilat44.github.io/Gym-Track/">Open app</a>
+                            <a class="text-link" href="https://github.com/ahmedsilat44/Gym-Track">GitHub</a>
+                        </div>
+                        <p class="media-note">The hosted app requires an approved account. Screenshots show the local demo with sample training data.</p>
+                    </div>
+                    <div class="phone-gallery">
+                        <figure><a href="Assets/projects/spotter-planner.webp"><img src="Assets/projects/spotter-planner.webp" width="430" height="900" alt="Spotter's weekly workout planner in demo mode" loading="lazy"></a><figcaption>Plan workouts</figcaption></figure>
+                        <figure><a href="Assets/projects/spotter-progress.webp"><img src="Assets/projects/spotter-progress.webp" width="430" height="900" alt="Spotter demo progress dashboard with workout volume and personal records" loading="lazy"></a><figcaption>Review progress</figcaption></figure>
+                    </div>
+                </div>
+                <details class="case-details">
+                    <summary>View the workout dashboard</summary>
+                    <figure class="single-phone"><a href="Assets/projects/spotter-dashboard.webp"><img src="Assets/projects/spotter-dashboard.webp" width="430" height="900" alt="Spotter dashboard showing example training sessions and personal records" loading="lazy"></a><figcaption>Home dashboard &middot; demo data</figcaption></figure>
+                </details>
+            </article>
+            <article class="case-study" id="lexiquest">
+                <div class="case-layout">
+                    <div class="case-copy">
+                        <h2>LexiQuest</h2>
+                        <p class="category">Android research project &middot; Educational AI</p>
+                        <p>An interactive dictionary and story-learning app for children, combining a compressed trie, contextual word ranking and AI-generated fill-in-the-blank stories.</p>
+                        <ol class="workflow">
+                            <li>Search a dictionary of 5,000+ vocabulary words.</li>
+                            <li>Rank contextually relevant words with BERT.</li>
+                            <li>Generate story levels with Gemini, then fill in missing words.</li>
+                        </ol>
+                        <p class="tech">Kotlin &middot; Jetpack Compose &middot; Room &middot; Compressed tries &middot; BERT &middot; Gemini</p>
+                        <a class="text-link" href="https://github.com/ahmedsilat44/LexiQuest">View on GitHub</a>
+                    </div>
+                    <div class="phone-gallery">
+                        <figure><a href="Assets/projects/lexi-dictionary.webp"><img src="Assets/projects/lexi-dictionary.webp" width="421" height="960" alt="LexiQuest Android dictionary lookup and vocabulary list" loading="lazy"></a><figcaption>Dictionary lookup</figcaption></figure>
+                        <figure><a href="Assets/projects/lexi-story.webp"><img src="Assets/projects/lexi-story.webp" width="421" height="960" alt="LexiQuest story level with missing words and word-bank choices" loading="lazy"></a><figcaption>Interactive story level</figcaption></figure>
+                    </div>
+                </div>
+            </article>
+            <article class="case-study" id="quanim">
+                <div class="case-layout">
+                    <div class="case-copy">
+                        <h2>Quanim</h2>
+                        <p class="category">Quantum computing &middot; Education &middot; Research pilot</p>
+                        <p>Co-developed a research pilot extending a Manim project with interactive visualizations of Grover&#8217;s, Deutsch&ndash;Jozsa and Shor&#8217;s algorithms, code storage and animation rendering. The pilot was handed over for research.</p>
+                        <p>The example video visualizes Grover&#8217;s search algorithm through its circuit, oracle and diffusion operations.</p>
+                        <p class="tech">Python &middot; Django &middot; Manim &middot; Docker &middot; SQLite</p>
+                        <a class="text-link" href="https://github.com/ahmedsilat44/Quanim">View on GitHub</a>
+                    </div>
+                    <figure class="project-media">
+                        <video controls playsinline preload="none" poster="Assets/projects/quanim-poster.webp" width="854" height="480" aria-label="Quanim generated animation explaining Grover's algorithm">
+                            <source src="Assets/projects/quanim-grover.mp4" type="video/mp4">
+                            <a href="Assets/projects/quanim-grover.mp4">Download the animation</a>
+                        </video>
+                        <figcaption>Original Manim animation generated by the Quanim project.</figcaption>
+                    </figure>
+                </div>
+            </article>
+            <h2 class="earlier-heading" id="live-tools">Try the live tools</h2>
+            <div class="project-grid live-projects">
+                <article class="panel project-card" id="stats-tracker">
+                    <h3>Basketball Stats Tracker</h3>
+                    <p class="category">Basketball &middot; Live web app</p>
+                    <a class="screenshot-link" href="Assets/projects/stats-results.webp"><img src="Assets/projects/stats-results.webp" width="1180" height="550" alt="Stats Tracker filtered player averages and two example games" loading="lazy"></a>
+                    <p class="media-note">Sample games with fictional player data.</p>
+                    <p>Import a stat sheet using CSV, text or image OCR, review player stats and calculate team or individual averages. Games are saved locally in the browser.</p>
+                    <p class="tech">React &middot; JavaScript &middot; Browser storage</p>
+                    <div class="project-actions"><a class="button primary" href="https://ahmedsilat44.github.io/Stats-Tracker/">Try live app</a><a class="text-link" href="https://github.com/ahmedsilat44/Stats-Tracker">GitHub</a></div>
+                </article>
+                <article class="panel project-card" id="degree-tracker">
+                    <h3>Degree Completion Tracker</h3>
+                    <p class="category">Academic planning &middot; Live web app</p>
+                    <a class="screenshot-link" href="Assets/projects/degree-checklist.webp"><img src="Assets/projects/degree-checklist.webp" width="1100" height="750" alt="Interactive Habib University CS degree checklist with sample completed requirements" loading="lazy"></a>
+                    <p class="media-note">Sample checklist progress.</p>
+                    <p>Track completion of degree requirements, add courses and drag them onto requirements, with progress saved in the browser.</p>
+                    <p class="tech">HTML &middot; CSS &middot; JavaScript</p>
+                    <div class="project-actions"><a class="button primary" href="https://ahmedsilat44.github.io/Degree-Completion-Tracker/">Try live app</a><a class="text-link" href="https://github.com/ahmedsilat44/Degree-Completion-Tracker">GitHub</a></div>
+                </article>
+            </div>
+            <article class="project-feature panel research-card" id="clinical">
                 <div>
                     <h2>AI-powered clinical transcription</h2>
                     <p class="category">SIUT &middot; Ongoing research</p>
@@ -46,28 +183,22 @@
                     <ol><li>Urdu-English consultation</li><li>Speech recognition &amp; diarization</li><li>Draft SOAP notes</li><li>Physician review</li></ol>
                 </div>
             </article>
-            <div class="project-grid">
-                <article class="panel project-card" id="swish">
-                    <h2>Swish-Vision</h2>
-                    <p class="category">Computer vision &middot; Basketball analytics</p>
-                    <p>Fine-tuned detection models on open-source datasets and co-developed shot analysis logic, pose tracking and a web app with asynchronous video processing.</p>
-                    <p class="tech">Python &middot; YOLOv8 &middot; OpenCV &middot; PyTorch &middot; FastAPI &middot; Celery &middot; Redis</p>
-                    <a class="text-link" href="https://github.com/ahmedsilat44/Swish-Vision">View on GitHub</a>
-                </article>
-                <article class="panel project-card" id="quanim">
-                    <h2>Quanim</h2>
-                    <p class="category">Quantum computing &middot; Education</p>
-                    <p>Co-developed a research pilot extending a Manim project with interactive visualizations of Grover&#8217;s, Deutsch&ndash;Jozsa and Shor&#8217;s algorithms, code storage and animation rendering. The pilot was handed over for research.</p>
-                    <p class="tech">Python &middot; Django &middot; Manim &middot; Docker &middot; SQLite</p>
-                    <a class="text-link" href="https://github.com/ahmedsilat44/Quanim">View on GitHub</a>
-                </article>
-            </div>
-            <h2 class="earlier-heading">Earlier projects</h2>
+            <h2 class="earlier-heading" id="more-projects">More engineering projects</h2>
             <div class="project-list">
+                <article class="project-row">
+                    <div><h3>Geographical Information System</h3><p class="category">Spatial indexing</p></div>
+                    <div><p>Uses a quadtree to locate geographical points and search for points of interest within a radius efficiently.</p><p class="tech">C++ &middot; Quadtrees &middot; Spatial queries</p></div>
+                    <a class="text-link" href="https://github.com/ahmedsilat44/Geographical-Information-Systems-with-Quad-Tree">GitHub</a>
+                </article>
+                <article class="project-row">
+                    <div><h3>RISC-V Pipeline Processor</h3><p class="category">Computer architecture</p></div>
+                    <div><p>Verilog processor implementations with pipelining, forwarding, hazard detection and simulation testbenches.</p><p class="tech">Verilog &middot; Vivado</p></div>
+                    <a class="text-link" href="https://github.com/ahmedsilat44/risc_v_pipeline_processor">GitHub</a>
+                </article>
                 <article class="project-row">
                     <div><h3>Ledger</h3><p class="category">Desktop accounting</p></div>
                     <div><p>Financial transaction management with income and expense tracking, balance sheets and category reports.</p><p class="tech">Python &middot; PyQt6 &middot; SQL Server</p></div>
-                    <a class="text-link" href="https://github.com/ahmedsilat44/Ledger">GitHub</a>
+                    <div class="row-links"><a class="text-link" href="Assets/user%20generate%20report%20page.JPG">Report UI</a><a class="text-link" href="https://github.com/ahmedsilat44/Ledger">GitHub</a></div>
                 </article>
                 <article class="project-row">
                     <div><h3>Student Enrollment Portal</h3><p class="category">Academic systems</p></div>

@@ -28,14 +28,14 @@
     </header>
     <main id="main">
 
-        <section class="hero wrap">
+        <section class="hero wrap home-hero">
             <div class="hero-copy">
                 <h1>Muhammad<br>Ahmed <span class="accent">Silat.</span></h1>
                 <p class="hero-role">Software engineer &amp; computer science student</p>
                 <p class="lead">I build software that connects people, processes and data. My work spans enterprise ERP systems, full-stack development, computer vision and natural language processing.</p>
                 <div class="actions">
                     <a class="button primary" href="resume.pdf">View resume <span class="file-type">PDF</span></a>
-                    <a class="button secondary" href="projects.html">Explore my work</a>
+                    <a class="button secondary" href="projects.html">Explore project demos</a>
                 </div>
                 <p class="hero-meta">Bioniks &middot; Habib University &middot; Karachi, Pakistan</p>
             </div>
@@ -64,6 +64,18 @@
                 <h2>Selected work</h2>
                 <a class="text-link" href="projects.html">All projects</a>
             </div>
+            <article class="home-showcase" aria-labelledby="featured-project">
+                <a class="showcase-image" href="projects.html#swish">
+                    <img src="Assets/projects/swish-poster.webp" width="960" height="540" loading="lazy" alt="Swish-Vision analysis of basketball practice, displaying pose tracking and four of five shots made">
+                    <span class="watch-label">Watch the analysis</span>
+                </a>
+                <div class="showcase-copy">
+                    <h3 id="featured-project">Swish-Vision</h3>
+                    <p class="category">Basketball analytics &middot; Applied AI</p>
+                    <p>My love of basketball and computer vision meet in a system that analyzes real shooting footage, measures shooting form and generates feedback.</p>
+                    <a class="text-link" href="projects.html#swish">See how it works</a>
+                </div>
+            </article>
             <div class="project-list">
                 <article class="project-row">
                     <div><h3>AI-powered clinical transcription</h3><p class="category">SIUT &middot; Ongoing research</p></div>
@@ -71,14 +83,24 @@
                     <a class="text-link" href="projects.html#clinical">Project details</a>
                 </article>
                 <article class="project-row">
-                    <div><h3>Swish-Vision</h3><p class="category">Computer vision</p></div>
-                    <div><p>Basketball shot analysis and pose tracking with asynchronous video processing.</p><p class="tech">Python &middot; YOLOv8 &middot; FastAPI &middot; Celery</p></div>
-                    <a class="text-link" href="https://github.com/ahmedsilat44/Swish-Vision">GitHub</a>
+                    <div><h3>Spotter</h3><p class="category">Full-stack &middot; Fitness</p></div>
+                    <div><p>A mobile-first workout planner, progress tracker and private training community.</p><p class="tech">React &middot; Supabase &middot; PWA</p></div>
+                    <a class="text-link" href="projects.html#spotter">App preview</a>
+                </article>
+                <article class="project-row">
+                    <div><h3>LexiQuest</h3><p class="category">Android &middot; Applied AI</p></div>
+                    <div><p>A vocabulary-learning app that combines efficient dictionary search with AI-generated interactive stories.</p><p class="tech">Kotlin &middot; BERT &middot; Gemini</p></div>
+                    <a class="text-link" href="projects.html#lexiquest">App preview</a>
                 </article>
                 <article class="project-row">
                     <div><h3>Quanim</h3><p class="category">Research &amp; education</p></div>
                     <div><p>Interactive visualizations of quantum computing algorithms, with code storage and animation rendering.</p><p class="tech">Django &middot; Manim &middot; Docker</p></div>
-                    <a class="text-link" href="https://github.com/ahmedsilat44/Quanim">GitHub</a>
+                    <a class="text-link" href="projects.html#quanim">Watch animation</a>
+                </article>
+                <article class="project-row">
+                    <div><h3>Basketball Stats Tracker</h3><p class="category">Personal project &middot; Live app</p></div>
+                    <div><p>Import game data, review player statistics and track team or individual averages across games.</p><p class="tech">React &middot; JavaScript &middot; Browser storage</p></div>
+                    <a class="text-link" href="projects.html#stats-tracker">Try the app</a>
                 </article>
             </div>
         </section>
